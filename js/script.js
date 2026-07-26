@@ -1,140 +1,46 @@
-const placeForTasks = document.querySelector('.tasks');
-const addBtn = document.querySelector('.add-btn');
-const inputAdd = document.querySelector('.input');
-
-let currentId = 0;
-let arrOfTask = [];
+const mainTasksArea = document.querySelector('.main-tasks-area');  // Block to add tasks
+const formInputTask = document.querySelector('.custom-form')  // forma to input new tasks
+const btnAddNewTAsk = document.querySelector('.btn-are');
 
 
-// ==================== Загрузка ====================
-function loadTasks() {
+let arrOfTasks = [];
 
-   const savedTasks = localStorage.getItem('to-do-tasks');
 
-   if (!savedTasks) {
-      updateTasks();
-      return;
-   }
+function createTask(newTaskText) {
+   let taskBlock = document.createElement('div');
+   taskBlock.classList.add('task-block')
+   taskBlock.innerHTML = `
+                  <div class="task-block__left">
+                     <input type="checkbox" name="" id="1" class="chek">
+                     <div class="task-text">${newTaskText}</div>
+                  </div>
+                  <div class="task-block__right">
+                     <a href="#" class="pencil">
+                        <img src="/source/icon/pencil.png" alt="" class="icon-pencil">
+                     </a>
+                     <a href="#" class="trash">
+                        <img src="/source/icon/trash.png" alt="" class="icon-trash">
+                     </a>
+                  </div>`;
 
-   arrOfTask = JSON.parse(savedTasks);
+   let btnDeleteTask = taskBlock.querySelector('.trash');
+   console.log(btnDeleteTask)
 
-   arrOfTask.forEach(task => {
-      createTask(task.task, task.chek, false);
-   });
+   mainTasksArea.append(taskBlock);
 
+   btnDeleteTask.addEventListener('click', function (event) {
+      event.preventDefault();
+      mainTasksArea.removeChild(taskBlock);
+      console.log('yes')
+   })
 }
 
+btnAddNewTAsk.addEventListener('click', function () {
+   if (formInputTask.value) {
+      let valueOfInput = formInputTask.value;
+      console.log(valueOfInput);
 
-// ==================== Сохранение ====================
-function updateTasks() {
-
-   localStorage.setItem('to-do-tasks', JSON.stringify(arrOfTask));
-
-}
-
-
-// ==================== Создание задачи ====================
-function createTask(value, chek = false, save = true) {
-
-   const li = document.createElement('div');
-   const checkbox = document.createElement('input');
-   const taskText = document.createElement('p');
-   const btnDelete = document.createElement('button');
-   const leftDiv = document.createElement('div');
-
-
-   leftDiv.classList.add('left');
-
-   btnDelete.textContent = 'Delete';
-   btnDelete.classList.add('btn', 'btn-danger');
-
-   taskText.textContent = value;
-   taskText.classList.add('task');
-
-
-   li.classList.add('li-el');
-
-   currentId++;
-   li.id = currentId;
-
-   checkbox.type = 'checkbox';
-   checkbox.classList.add('chek');
-
-   checkbox.checked = chek;
-
-   if (chek) {
-      taskText.style = 'text-decoration: line-through';
+      createTask(formInputTask.value);
+      formInputTask.value = '';
    }
-
-   leftDiv.append(checkbox);
-   leftDiv.append(taskText);
-
-   li.append(leftDiv);
-   li.append(btnDelete);
-
-   placeForTasks.append(li);
-
-   if (save) {
-
-      arrOfTask.push({
-         task: value,
-         chek: checkbox.checked
-      });
-
-      updateTasks();
-   }
-
-
-   // ==================== Изменение состояния checkbox ====================
-
-   checkbox.addEventListener('change', () => {
-
-      const task = arrOfTask.find(el => el.task === value);
-
-      if (task) {
-         if (task.chek === false) {
-            taskText.style = 'text-decoration: line-through';
-         } else {
-            taskText.style = ''
-         }
-         task.chek = checkbox.checked;
-
-         updateTasks();
-      }
-
-   });
-
-
-   // ==================== Удаление ====================
-
-   btnDelete.addEventListener('click', () => {
-
-      li.remove();
-
-      arrOfTask = arrOfTask.filter(el => el.task !== value);
-
-      updateTasks();
-
-   });
-
-}
-
-
-// ==================== Добавление новой задачи ====================
-
-addBtn.addEventListener('click', () => {
-
-   const value = inputAdd.value.trim();
-
-   if (!value) return;
-
-   createTask(value);
-
-   inputAdd.value = '';
-
-});
-
-
-// ==================== Запуск ====================
-
-loadTasks();
+})
