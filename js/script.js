@@ -180,7 +180,23 @@ function createTask(newTaskText) {
 
    mainTasksArea.append(taskBlock);
 
+   let chekElement = taskBlock.querySelector('.chek');
 
+   chekElement.addEventListener('change', function () {
+      let styleForText = taskBlock.querySelector('.task-text');
+      if (chekElement.checked) {
+         styleForText.style = 'text-decoration: line-through';
+         arrOfTasks[taskBlock.id].chek = 'true';
+         updateStatus()
+
+      } else {
+         styleForText.style = 'text-decoration: none';
+         arrOfTasks[taskBlock.id].chek = 'false';
+         updateStatus()
+      }
+      saveChanges();
+      updateStatus()
+   })
 
    btnDeleteTask.addEventListener('click', function (event) {
       event.preventDefault();

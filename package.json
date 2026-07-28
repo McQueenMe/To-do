@@ -1,0 +1,28 @@
+{
+  "name": "to-do",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/McQueenMe/To-do#readme",
+  "bugs": {
+    "url": "https://github.com/McQueenMe/To-do/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/McQueenMe/To-do.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "leetcode.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "babel": "npx babel source_js -d build"
+  },
+  "dependencies": {
+    "@babel/cli": "^8.0.4",
+    "@babel/core": "^8.0.1",
+    "@babel/preset-env": "^8.0.2",
+    "bootstrap": "^5.3.8"
+  },
+  "keywords": []
+}
