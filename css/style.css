@@ -305,6 +305,12 @@
 	align-items: center;
 }
 
+.btn-pencil{
+	max-width: 30px;
+	margin-right: 30px;
+	padding-left: 0px !important;
+}
+
 .plus{
 	height: 70%;
 	align-items: center;
@@ -332,6 +338,7 @@
 }
 .status-block__left-status {
 }
+
 
 .li-all{
 	margin-right: 5px;
@@ -411,5 +418,25 @@
 	font-size: 20px;
 	font-family: Lato;
 	font-weight: regular;
+	margin-bottom: 20px;
 
+}
+
+/*  modal  */
+
+.modal-content{
+	min-height: 120px;
+}
+
+.modal-body{
+	font-size: 25px;
+	text-align: start;
+}
+
+.modal-text{
+	font-size: 25px;
+}
+
+.btn{
+	font-size: 20px !important;
 }
